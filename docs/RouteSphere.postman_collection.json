@@ -1,0 +1,367 @@
+{
+  "info": {
+    "name": "RouteSphere",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:44380/api/v1"
+    },
+    {
+      "key": "demoPassword",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "customer",
+      "value": ""
+    },
+    {
+      "key": "driver",
+      "value": ""
+    },
+    {
+      "key": "vehicle",
+      "value": ""
+    },
+    {
+      "key": "eventTime",
+      "value": ""
+    },
+    {
+      "key": "deadline",
+      "value": ""
+    },
+    {
+      "key": "signature",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "POST /auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"dispatcher@routesphere.test\",\n  \"password\": \"{{demoPassword}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/refresh",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "POST /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET /me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/me",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /directory",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/directory",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /shipments",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /shipments",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reference\": \"RS-DEMO\",\n  \"customerId\": \"{{customer}}\",\n  \"origin\": \"Central warehouse\",\n  \"destination\": \"West Loop\",\n  \"lat\": 41.883,\n  \"lon\": -87.65,\n  \"load\": 4,\n  \"dueAt\": \"{{deadline}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /shipments/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/{{id}}",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /shipments/{id}/assign",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/{{id}}/assign",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"driverId\": \"{{driver}}\",\n  \"vehicleId\": \"{{vehicle}}\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /shipments/{id}/status",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/{{id}}/status",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"state\": \"loaded\"\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /shipments/{id}/gps",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/{{id}}/gps",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"eventId\": \"{{$guid}}\",\n  \"recordedAt\": \"{{eventTime}}\",\n  \"lat\": 41.88,\n  \"lon\": -87.645\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /shipments/{id}/history",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/{{id}}/history",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /shipments/{id}/eta",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/{{id}}/eta",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /shipments/{id}/proof",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/{{id}}/proof",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /shipments/{id}/proof",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/shipments/{{id}}/proof",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"recipient\": \"Synthetic recipient\",\n  \"note\": \"Received at the desk\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /shipments/{id}/label",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/shipments/{{id}}/label",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /webhooks/gps",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/webhooks/gps",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Route-Signature",
+            "value": "{{signature}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"shipmentId\": \"{{id}}\",\n  \"eventId\": \"{{$guid}}\",\n  \"recordedAt\": \"{{eventTime}}\",\n  \"lat\": 41.88,\n  \"lon\": -87.645\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /fleet",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/fleet",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /fleet",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/fleet",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"plate\": \"RS-DEMO\",\n  \"capacity\": 24\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /fleet/{id}/maintenance",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/fleet/{{id}}/maintenance",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"open\": true,\n  \"reason\": \"Scheduled maintenance\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /plans",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/plans",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /plans",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/plans",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"vehicleId\": \"{{vehicle}}\",\n  \"origin\": {\n    \"lat\": 41.88,\n    \"lon\": -87.65\n  },\n  \"shipmentIds\": [\n    \"{{id}}\"\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /analytics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/analytics",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /notices",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notices",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /notices/{id}/retry",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/notices/{{id}}/retry",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    }
+  ]
+}
