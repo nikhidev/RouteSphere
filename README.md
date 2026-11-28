@@ -6,6 +6,17 @@ RouteSphere is a logistics workspace for assigning shipments, coordinating wareh
 
 ![RouteSphere dispatch board with map and shipment queue](docs/dispatch-board.png)
 
+## What RouteSphere does
+
+| Workspace | Workflow |
+| --- | --- |
+| Dispatch | Create shipments, assign available drivers and vehicles, and inspect the map and queue |
+| Driver and warehouse | Load assignments, start transit, submit simulated GPS, and record delivery proof |
+| Customer | Track delivery milestones, see an ETA, and download proof for an owned shipment |
+| Fleet administration | Manage vehicle availability and retry failed notices |
+
+**GPS correctness.** Late events remain in history while the latest-position projection advances only when an incoming event sorts newer. Duplicate event IDs replay safely, and GPS updates never change delivery status. The architecture guide explains assignment locking, route feasibility, and tracking privacy.
+
 ## Try the local demo
 
 Open [RouteSphere](http://127.0.0.1:44380/). The setup script generates a local demo password in `.env`. Demo credentials are shared only across the synthetic accounts for this local instance.
@@ -30,7 +41,8 @@ Open [RouteSphere](http://127.0.0.1:44380/). The setup script generates a local 
 Use Node.js 20.20+, PostgreSQL 16 tools, Python 3.12, and uv. From PowerShell:
 
 ```powershell
-Set-Location D:\RouteSphere
+git clone https://github.com/nikhidev/RouteSphere.git
+Set-Location .\RouteSphere
 .\scripts\setup-local.ps1
 .\scripts\start-local.ps1
 ```
@@ -75,4 +87,4 @@ The local production build, PostgreSQL API workflow, two Python tests, and two P
 | 14 | Deployment | HTTPS overlay, private services and backup scripts. Hosted DNS, monitoring and map keys remain. |
 | 15 | Incident simulation | Local RCA for GPS ordering, delay, routing, contention, and notification outage. Hosted drills remain. |
 
-The map is a schematic. ETA uses straight-line distance and fixed speed. No live device data or external delivery service is used. GitHub publication is held for review.
+The map is a schematic. ETA uses straight-line distance and fixed speed. No live device data or external delivery service is used.
