@@ -50,7 +50,7 @@ app.use(helmet(),cookieParser(),(req,res,next)=>{
 app.get("/health",(_req,res)=>res.json({status:"ok"}));
 app.get("/ready",route(async(_req,res)=>{await pool.query("SELECT 1 FROM shipments LIMIT 1");res.json({status:"ready"});}));
 const windows=new Map();
-app.use(base+"/auth/login",(req,res,next)=>{
+app.use([base+"/auth/login",base+"/auth/register"],(req,res,next)=>{
  const now=Date.now();for(const [key,v] of windows)if(v.end<=now)windows.delete(key);
  const v=windows.get(req.ip)??{end:now+60000,count:0};v.count++;windows.set(req.ip,v);
  if(v.count>25)return res.status(429).json({error:"Try again in one minute."});next();

@@ -1,14 +1,20 @@
 import {randomUUID} from "node:crypto";
 import {hashPassword} from "../api/auth.mjs";
 import {one,pool,transaction} from "../api/db.mjs";
-const password=process.env.DEMO_PASSWORD;
-if(!password||password.length<12)throw new Error("Set a local demo password.");
+const members = [["dispatcher","dispatcher"],["driver","driver"],["warehouse","warehouse"],["customer","customer"],["admin","admin"],["other","customer"]];
+const passwords = process.env.ACCOUNT_PASSWORDS
+  ? JSON.parse(process.env.ACCOUNT_PASSWORDS)
+  : Object.fromEntries(members.map(([name])=>[name,process.env.DEMO_PASSWORD]));
+const publicSignup = process.env.PUBLIC_SIGNUP === "true";
+const minimum = publicSignup ? 16 : 10;
+if(members.some(([name])=>typeof passwords[name]!=="string"||passwords[name].length<minimum||passwords[name].length>128))throw new Error("Supply a valid password for each assigned account.");
+if(publicSignup&&new Set(members.map(([name])=>passwords[name])).size!==members.length)throw new Error("Public deployments require different passwords for assigned accounts.");
 try{
  await transaction(async db=>{
   if(await one(db,"SELECT 1 FROM members WHERE email='dispatcher@routesphere.test'"))return;
   const users={};
-  for(const [name,role] of [["dispatcher","dispatcher"],["driver","driver"],["warehouse","warehouse"],["customer","customer"],["admin","admin"],["other","customer"]]){
-   users[name]=(await one(db,"INSERT INTO members(email,password_hash,role) VALUES($1,$2,$3) RETURNING id",[name+"@routesphere.test",hashPassword(password),role])).id;
+  for(const [name,role] of members){
+   users[name]=(await one(db,"INSERT INTO members(email,password_hash,role) VALUES($1,$2,$3) RETURNING id",[name+"@routesphere.test",hashPassword(passwords[name]),role])).id;
   }
   const van=await one(db,"INSERT INTO vehicles(plate,capacity) VALUES('RS-104',24) RETURNING id");
   await db.query("INSERT INTO vehicles(plate,capacity) VALUES('RS-218',40),('RS-306',16)");

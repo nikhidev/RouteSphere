@@ -46,6 +46,8 @@ function MapBoard({shipments,selected,select}:{shipments:Ship[];selected:string;
 function Portal(){
  const query=useQueryClient();
  const [tab,setTab]=useState("Dispatch"),[selected,setSelected]=useState(""),[status,setStatus]=useState(""),[busy,setBusy]=useState(false);
+ const [creating,setCreating]=useState(false);
+ const registration=useData<{registrationEnabled:boolean}>("/auth/config");
  const session=useData<User>("/me"),user=session.data;
  const dispatch=!!user&&["dispatcher","admin"].includes(user.role);
  const list=useData<Ship[]>("/shipments",!!user,true);
@@ -60,7 +62,7 @@ function Portal(){
   }catch(error){setStatus((error as Error).message);return false;}finally{setBusy(false);}
  };
  if(session.isPending)return <main className="workspace">Loading…</main>;
- if(!user)return <main className="login"><div className="brand"><span>↗</span>RouteSphere</div><Panel title="Sign in"><form onSubmit={send(action,"/auth/login",f=>({email:val(f,"email"),password:val(f,"password")}),"")}><Field name="email" label="Email address" type="email"/><Field name="password" label="Password" type="password"/><button className="primary" disabled={busy}>Sign in</button></form>{status&&<p className="status space" role="status">{status}</p>}</Panel></main>;
+ if(!user)return <main className="login"><div className="brand"><span>↗</span>RouteSphere</div><Panel title={creating?"Create a customer account":"Sign in"}><form key={String(creating)} onSubmit={send(action,creating?"/auth/register":"/auth/login",f=>({email:val(f,"email"),password:val(f,"password")}),"")}><Field name="email" label="Email address" type="email"/><Field name="password" label="Password" type="password"/>{creating&&<p>Use a password with at least 12 characters.</p>}<button className="primary" disabled={busy}>{creating?"Create account":"Sign in"}</button>{registration.data?.registrationEnabled&&<button type="button" disabled={busy} onClick={()=>{setCreating(!creating);setStatus("");}}>{creating?"Back to sign in":"Create an account"}</button>}</form>{status&&<p className="status space" role="status">{status}</p>}</Panel></main>;
  const menu=["Dispatch",...(dispatch?["New shipment","Route planning","Notifications"]:[]),...(["admin","dispatcher","warehouse"].includes(user.role)?["Fleet"]:[])];
  const shipments=list.data??[];
  const deskTitle=user.role==="driver"?"Driver tasks":user.role==="customer"?"Track shipments":user.role==="warehouse"?"Warehouse queue":"Dispatch board";
